@@ -148,18 +148,13 @@
 
   <section id="method">
     <h2>Method</h2>
-    <figure>
-      <img src="static/images/overview.png" alt="Method overview"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="imgph" style="display:none">Add <code>static/images/overview.png</code> to show the method overview here.</div>
-      <figcaption>
-        At every denoising step, the frozen model predicts a velocity. From it we form
-        the one-step clean estimate of the plan, evaluate the energies on it, and add
-        their gradient to the velocity. The gradient is taken with respect to the clean
-        estimate only, so the model is run forward once per step, exactly as in
-        unguided sampling.
-      </figcaption>
-    </figure>
+    <p>
+      At every denoising step, the frozen model predicts a velocity. From it we form
+      the one-step clean estimate of the plan, evaluate the energies on it, and add
+      their gradient to the velocity. The gradient is taken with respect to the clean
+      estimate only, so the model is run forward once per step, exactly as in
+      unguided sampling.
+    </p>
     <figure>
       <img src="static/images/energy_gradients.png" alt="The four energies and the direction of their gradients"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
@@ -289,17 +284,17 @@
           <tr><th>Model</th><th>Stock</th><th>LK</th><th>DA</th><th>DD</th><th>LK+DA</th><th>DA+DD</th><th>LK+DA+DD</th></tr>
         </thead>
         <tbody>
-          <tr><td>DriveLaW</td><td>30.0</td><td>31.1</td><td>34.0</td><td>30.6</td><td>33.3</td><td class="best">34.8</td><td>33.0</td></tr>
-          <tr><td>DriveWAM</td><td>35.9</td><td>37.5</td><td>39.2</td><td>36.4</td><td>39.5</td><td class="best">40.0</td><td>39.6</td></tr>
-          <tr><td>SimWAM</td><td>37.8</td><td>37.9</td><td>39.2</td><td>37.8</td><td>38.2</td><td class="best">39.6</td><td>38.9</td></tr>
+          <tr><td>DriveLaW</td><td>30.0</td><td>31.1</td><td>34.8</td><td>30.9</td><td>33.3</td><td class="best">35.6</td><td>33.0</td></tr>
+          <tr><td>DriveWAM</td><td>35.9</td><td>37.5</td><td>39.2</td><td>36.3</td><td>39.5</td><td>39.4</td><td class="best">39.6</td></tr>
+          <tr><td>SimWAM</td><td>37.8</td><td>37.9</td><td>39.2</td><td>38.4</td><td>38.2</td><td class="best">39.9</td><td>38.9</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note">
-      EPDMS with energies built from privileged map information: lane keeping (LK),
-      drivable area (DA) and driving direction (DD). Drivable area with driving
-      direction scores best on all three models. Adding lane keeping does not help,
-      since it acts on every scene.
+      EPDMS with energies built from privileged map information, one seed: lane keeping
+      (LK), drivable area (DA) and driving direction (DD). Driving direction adds 0.2 to
+      0.8 points on top of the drivable area. Lane keeping helps only on DriveWAM, since
+      it acts on every scene.
     </p>
 
     <h3>Cost of guidance</h3>
